@@ -14,8 +14,12 @@ function ProductCard({ product }) {
 
   return (
     <Card
-      className="h-100 shadow-sm product-card col-md-2 mx-2"
-      style={{ borderRadius: "15px", overflow: "hidden", border: "none" }}
+      className="h-100 shadow-sm product-card col-12 col-md-2 mx-2 mb-2"
+      style={{
+        borderRadius: "15px",
+        overflow: "hidden",
+        border: "1px solid #ccccccff",
+      }}
     >
       {/* Product Image Placeholder */}
       <div

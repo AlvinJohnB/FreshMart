@@ -7,6 +7,7 @@ import { UserProvider } from "./context/UserContext";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Logout from "./pages/Logout";
 import Products from "./pages/Products";
 
 import "notyf/notyf.min.css";
@@ -53,6 +54,7 @@ function App() {
           {/* User Routes */}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/logout" element={<Logout />} />
 
           {/* Product Routes */}
           <Route path="/products" element={<Products />} />
