@@ -1,24 +1,64 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState, useEffect } from "react";
+import { BrowserRouter as Router } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
+import { UserProvider } from "./context/UserContext";
+
+// Page Imports
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Products from "./pages/Products";
+
+import "notyf/notyf.min.css";
+import AppNavbar from "./components/AppNavbar";
 
 function App() {
+  const [user, setUser] = useState(null);
+
+  const fetchUserData = async (token) => {
+    fetch(`${process.env.REACT_APP_API_URL}/users/details`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        // console.log("User data fetched:", data);
+        setUser(data);
+      })
+      .catch((error) => {
+        console.error("Error fetching user data:", error);
+      });
+  };
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      fetchUserData(token);
+    }
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <UserProvider value={{ user, setUser, fetchUserData }}>
+      <Router>
+        <AppNavbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+
+          {/* User Routes */}
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+
+          {/* Product Routes */}
+          <Route path="/products" element={<Products />} />
+        </Routes>
+      </Router>
+    </UserProvider>
   );
 }
 
