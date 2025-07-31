@@ -9,6 +9,10 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Logout from "./pages/Logout";
 
+import Profile from "./pages/Profile";
+
+import Cart from "./pages/Cart";
+
 import Products from "./pages/Products";
 import CreateProduct from "./pages/CreateProduct";
 
@@ -31,7 +35,7 @@ function App() {
         return response.json();
       })
       .then((data) => {
-        // console.log("User data fetched:", data);
+        console.log("User data fetched:", data);
         setUser(data);
       })
       .catch((error) => {
@@ -56,9 +60,13 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/logout" element={<Logout />} />
+          {/* Profile Route */}
+          <Route path="/profile" element={<Profile />} />
           {/* Product Routes */}
           <Route path="/products" element={<Products />} />
           <Route path="/add-product" element={<CreateProduct />} />
+          {/* Cart Route */}
+          <Route path="/cart" element={<Cart />} />
         </Routes>
       </Router>
     </UserProvider>

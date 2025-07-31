@@ -1,8 +1,10 @@
 import React from "react";
 import { Card, Button, Badge } from "react-bootstrap";
+import { Notyf } from "notyf";
 
 function ProductCard({ product }) {
-  const { _id, name, description, price, isActive } = product;
+  const notyf = new Notyf();
+  const { name, description, price } = product;
 
   // Format price to Philippine Peso
   const formatPrice = (price) => {
@@ -10,6 +12,33 @@ function ProductCard({ product }) {
       style: "currency",
       currency: "PHP",
     }).format(price);
+  };
+
+  const handleAddToCart = (product) => {
+    // fetch req
+    fetch(`${process.env.REACT_APP_API_URL}/cart/add-to-cart`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+      body: JSON.stringify({
+        productId: product._id,
+        quantity: 1,
+        subtotal: product.price,
+      }),
+    })
+      .then((response) => {
+        console.log("Response:", response);
+        if (response.ok) {
+          notyf.success(`${product.name} added to cart successfully`);
+        } else {
+          notyf.error(`Failed to add ${product.name} to cart`);
+        }
+      })
+      .catch((error) => {
+        notyf.error(`Error adding ${product.name} to cart: ${error}`);
+      });
   };
 
   return (
@@ -80,33 +109,19 @@ function ProductCard({ product }) {
 
           {/* Action Buttons */}
           <div className="d-grid gap-2">
-            {isActive ? (
-              <Button
-                variant="success"
-                size="sm"
-                style={{
-                  borderRadius: "8px",
-                  fontWeight: "600",
-                  padding: "8px 16px",
-                }}
-              >
-                <i className="fas fa-shopping-cart me-2"></i>
-                Add to Cart
-              </Button>
-            ) : (
-              <Button
-                variant="outline-secondary"
-                size="sm"
-                disabled
-                style={{
-                  borderRadius: "8px",
-                  fontWeight: "600",
-                  padding: "8px 16px",
-                }}
-              >
-                Out of Stock
-              </Button>
-            )}
+            <Button
+              onClick={() => handleAddToCart(product)}
+              variant="success"
+              size="sm"
+              style={{
+                borderRadius: "8px",
+                fontWeight: "600",
+                padding: "8px 16px",
+              }}
+            >
+              <i className="fas fa-shopping-cart me-2"></i>
+              Add to Cart
+            </Button>
           </div>
         </div>
       </Card.Body>
