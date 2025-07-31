@@ -8,7 +8,9 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Logout from "./pages/Logout";
+
 import Products from "./pages/Products";
+import CreateProduct from "./pages/CreateProduct";
 
 import "notyf/notyf.min.css";
 import AppNavbar from "./components/AppNavbar";
@@ -50,14 +52,13 @@ function App() {
         <AppNavbar />
         <Routes>
           <Route path="/" element={<Home />} />
-
           {/* User Routes */}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/logout" element={<Logout />} />
-
           {/* Product Routes */}
           <Route path="/products" element={<Products />} />
+          <Route path="/add-product" element={<CreateProduct />} />
         </Routes>
       </Router>
     </UserProvider>

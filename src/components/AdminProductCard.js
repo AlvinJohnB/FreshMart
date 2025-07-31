@@ -1,8 +1,8 @@
-import React from "react";
 import { Card, Button, Badge } from "react-bootstrap";
+import ProductActiveToggle from "./ProductActiveToggle";
 
-function AdminProductCard({ product }) {
-  const { _id, name, description, price, isActive } = product;
+function AdminProductCard({ product, updateProduct, setProducts }) {
+  const { name, description, price, isActive } = product;
 
   // Format price to Philippine Peso
   const formatPrice = (price) => {
@@ -30,6 +30,7 @@ function AdminProductCard({ product }) {
         className="position-absolute"
         style={{ top: "10px", right: "10px", zIndex: 1 }}
       >
+        <ProductActiveToggle setProducts={setProducts} product={product} />
         <Badge bg={isActive ? "success" : "secondary"}>
           {isActive ? "Active" : "Inactive"}
         </Badge>
@@ -97,6 +98,7 @@ function AdminProductCard({ product }) {
           {/* Admin Action Button */}
           <div className="d-grid gap-2">
             <Button
+              onClick={() => updateProduct(product)}
               variant="primary"
               size="sm"
               style={{
