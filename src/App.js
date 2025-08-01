@@ -13,11 +13,13 @@ import Profile from "./pages/Profile";
 
 import Cart from "./pages/Cart";
 import Orders from "./pages/Orders";
+import ManageOrder from "./pages/ManageOrder";
 
 import Products from "./pages/Products";
 import CreateProduct from "./pages/CreateProduct";
 
 import "notyf/notyf.min.css";
+
 import AppNavbar from "./components/AppNavbar";
 
 function App() {
@@ -67,8 +69,10 @@ function App() {
           {/* Product Routes */}
           <Route path="/products" element={<Products />} />
           <Route path="/add-product" element={<CreateProduct />} />
+
           {/* User Orders Route */}
           <Route path="/orders" element={<Orders />} />
+          <Route path="/orders/:orderId" element={<ManageOrder />} />
           {/* Cart Route */}
           <Route path="/cart" element={<Cart />} />
         </Routes>
