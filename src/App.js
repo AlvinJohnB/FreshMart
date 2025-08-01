@@ -12,6 +12,7 @@ import Logout from "./pages/Logout";
 import Profile from "./pages/Profile";
 
 import Cart from "./pages/Cart";
+import Orders from "./pages/Orders";
 
 import Products from "./pages/Products";
 import CreateProduct from "./pages/CreateProduct";
@@ -54,6 +55,7 @@ function App() {
     <UserProvider value={{ user, setUser, fetchUserData }}>
       <Router>
         <AppNavbar />
+
         <Routes>
           <Route path="/" element={<Home />} />
           {/* User Routes */}
@@ -65,6 +67,8 @@ function App() {
           {/* Product Routes */}
           <Route path="/products" element={<Products />} />
           <Route path="/add-product" element={<CreateProduct />} />
+          {/* User Orders Route */}
+          <Route path="/orders" element={<Orders />} />
           {/* Cart Route */}
           <Route path="/cart" element={<Cart />} />
         </Routes>
