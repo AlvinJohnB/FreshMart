@@ -21,6 +21,7 @@ import CreateProduct from "./pages/CreateProduct";
 import "notyf/notyf.min.css";
 
 import AppNavbar from "./components/AppNavbar";
+import Footer from "./components/Footer";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -56,26 +57,30 @@ function App() {
   return (
     <UserProvider value={{ user, setUser, fetchUserData }}>
       <Router>
-        <AppNavbar />
+        <div className="app-main-content">
+          <AppNavbar />
 
-        <Routes>
-          <Route path="/" element={<Home />} />
-          {/* User Routes */}
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/logout" element={<Logout />} />
-          {/* Profile Route */}
-          <Route path="/profile" element={<Profile />} />
-          {/* Product Routes */}
-          <Route path="/products" element={<Products />} />
-          <Route path="/add-product" element={<CreateProduct />} />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            {/* User Routes */}
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/logout" element={<Logout />} />
+            {/* Profile Route */}
+            <Route path="/profile" element={<Profile />} />
+            {/* Product Routes */}
+            <Route path="/products" element={<Products />} />
+            <Route path="/add-product" element={<CreateProduct />} />
 
-          {/* User Orders Route */}
-          <Route path="/orders" element={<Orders />} />
-          <Route path="/orders/:orderId" element={<ManageOrder />} />
-          {/* Cart Route */}
-          <Route path="/cart" element={<Cart />} />
-        </Routes>
+            {/* User Orders Route */}
+            <Route path="/orders" element={<Orders />} />
+            <Route path="/orders/:orderId" element={<ManageOrder />} />
+            {/* Cart Route */}
+            <Route path="/cart" element={<Cart />} />
+          </Routes>
+        </div>
+
+        <Footer />
       </Router>
     </UserProvider>
   );
