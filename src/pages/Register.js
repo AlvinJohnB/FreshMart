@@ -49,7 +49,7 @@ function Register() {
     // Handle form submission logic here, such as validation and API calls
     console.log("Form submitted:", formData);
     // FETCH API call here to register the user
-    fetch(`${process.env.REACT_APP_API_URL}/users/register`, {
+    fetch(`${process.env.REACT_APP_API_BASE_URL}/users/register`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -11,7 +11,7 @@ function ChangePasswordModal({ show, handleClose }) {
   const onSubmit = (e) => {
     e.preventDefault();
     // fetch request to change password
-    fetch(`${process.env.REACT_APP_API_URL}/users/update-password`, {
+    fetch(`${process.env.REACT_APP_API_BASE_URL}/users/update-password`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",

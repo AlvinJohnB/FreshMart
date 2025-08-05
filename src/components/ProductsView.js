@@ -10,7 +10,7 @@ function ProductsView({ products, setProducts, fetchProducts }) {
   const handleSearch = (e) => {
     e.preventDefault();
 
-    fetch(`${process.env.REACT_APP_API_URL}/products/search-by-name`, {
+    fetch(`${process.env.REACT_APP_API_BASE_URL}/products/search-by-name`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -33,7 +33,7 @@ function ProductsView({ products, setProducts, fetchProducts }) {
   const handleRangeSearch = (e) => {
     e.preventDefault();
 
-    fetch(`${process.env.REACT_APP_API_URL}/products/search-by-price`, {
+    fetch(`${process.env.REACT_APP_API_BASE_URL}/products/search-by-price`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

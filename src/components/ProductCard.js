@@ -35,7 +35,7 @@ function ProductCard({ product }) {
       return;
     }
     // fetch req
-    fetch(`${process.env.REACT_APP_API_URL}/cart/add-to-cart`, {
+    fetch(`${process.env.REACT_APP_API_BASE_URL}/cart/add-to-cart`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

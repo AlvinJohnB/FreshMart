@@ -22,14 +22,17 @@ function UpdateProductModal({ show, handleClose, product, setProducts }) {
   const onSubmit = (e) => {
     e.preventDefault();
     // Update Product Fetch Request
-    fetch(`${process.env.REACT_APP_API_URL}/products/${product._id}/update`, {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${localStorage.getItem("token")}`,
-      },
-      body: JSON.stringify(formData),
-    })
+    fetch(
+      `${process.env.REACT_APP_API_BASE_URL}/products/${product._id}/update`,
+      {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+        body: JSON.stringify(formData),
+      }
+    )
       .then((response) => {
         if (!response.ok) {
           throw new Error("Network response was not ok");

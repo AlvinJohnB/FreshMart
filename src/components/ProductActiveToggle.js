@@ -9,7 +9,7 @@ function ProductActiveToggle({ product, setProducts }) {
   const handleToggle = (isActive) => {
     //  fetch Request to Update Product Status
     fetch(
-      `${process.env.REACT_APP_API_URL}/products/${product._id}/${
+      `${process.env.REACT_APP_API_BASE_URL}/products/${product._id}/${
         isActive === true ? "archive" : "activate"
       }`,
       {

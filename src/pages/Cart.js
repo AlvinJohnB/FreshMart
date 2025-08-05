@@ -15,7 +15,7 @@ function Cart() {
   const fetchCartItems = async () => {
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/cart/get-cart`,
+        `${process.env.REACT_APP_API_BASE_URL}/cart/get-cart`,
         {
           method: "GET",
           headers: {
@@ -45,7 +45,7 @@ function Cart() {
 
   const handleCheckOut = () => {
     // fetch
-    fetch(`${process.env.REACT_APP_API_URL}/orders/checkout`, {
+    fetch(`${process.env.REACT_APP_API_BASE_URL}/orders/checkout`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -86,7 +86,7 @@ function Cart() {
       cancelButtonText: "Cancel",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`${process.env.REACT_APP_API_URL}/cart/clear-cart`, {
+        fetch(`${process.env.REACT_APP_API_BASE_URL}/cart/clear-cart`, {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",

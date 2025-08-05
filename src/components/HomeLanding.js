@@ -10,8 +10,8 @@ function HomeLanding() {
   const fetchProducts = async () => {
     let url =
       user && user.isAdmin
-        ? `${process.env.REACT_APP_API_URL}/products/all`
-        : `${process.env.REACT_APP_API_URL}/products/active`;
+        ? `${process.env.REACT_APP_API_BASE_URL}/products/all`
+        : `${process.env.REACT_APP_API_BASE_URL}/products/active`;
     try {
       const response = await fetch(url, {
         method: "GET",

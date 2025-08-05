@@ -62,7 +62,7 @@ function CreateProduct() {
 
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/products`,
+        `${process.env.REACT_APP_API_BASE_URL}/products`,
         {
           method: "POST",
           headers: {

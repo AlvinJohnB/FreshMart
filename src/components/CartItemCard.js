@@ -12,7 +12,7 @@ function CartItemCard({ item, fetchCartItems }) {
     setLoading(true);
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/cart/${itemId}/remove-from-cart`,
+        `${process.env.REACT_APP_API_BASE_URL}/cart/${itemId}/remove-from-cart`,
         {
           method: "PATCH",
           headers: {
@@ -43,7 +43,7 @@ function CartItemCard({ item, fetchCartItems }) {
     setLoading(true);
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/cart/update-cart-quantity`,
+        `${process.env.REACT_APP_API_BASE_URL}/cart/update-cart-quantity`,
         {
           method: "PATCH",
           headers: {
