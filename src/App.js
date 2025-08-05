@@ -40,6 +40,7 @@ function App() {
       })
       .then((data) => {
         console.log("User data fetched:", data);
+        localStorage.setItem("token", JSON.stringify(data));
         setUser(data);
       })
       .catch((error) => {
