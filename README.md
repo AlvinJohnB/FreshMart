@@ -1,70 +1,264 @@
-# Getting Started with Create React App
+# E-Commerce Platform Documentation
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Table of Contents
 
-## Available Scripts
+1. [Project Overview](#project-overview)
+2. [Tech Stack](#tech-stack)
+3. [Project Structure](#project-structure)
+4. [Features](#features)
+5. [Authentication System](#authentication-system)
+6. [User Roles](#user-roles)
+7. [Components](#components)
+8. [Pages](#pages)
+9. [API Integration](#api-integration)
+10. [Getting Started](#getting-started)
+11. [Deployment](#deployment)
 
-In the project directory, you can run:
+## Project Overview
 
-### `npm start`
+This project is an e-commerce platform with distinct user and admin interfaces. It allows users to browse products, add them to a cart, place orders, and manage their profile. Administrators can manage products, monitor orders, and control the platform.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Frontend Framework**: React (v19.1.1)
+- **Routing**: React Router DOM (v7.7.1)
+- **UI Framework**: React Bootstrap (v2.10.10) with Bootstrap (v5.3.7)
+- **State Management**: React Context API
+- **Notifications**: Notyf (v3.10.0) and SweetAlert2 (v11.22.2)
+- **Testing Libraries**: Jest, React Testing Library
+- **Development Environment**: Create React App
 
-### `npm test`
+## Project Structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+src/
+  ├── App.js                 # Main application component and routing
+  ├── index.js               # Application entry point
+  ├── index.css              # Global styles
+  ├── components/            # Reusable UI components
+  │   ├── AdminLanding.js    # Admin dashboard component
+  │   ├── AppNavbar.js       # Navigation bar component
+  │   ├── ProductCard.js     # Product display component
+  │   └── ...
+  ├── context/
+  │   └── UserContext.js     # User authentication context
+  └── pages/                 # Main application pages
+      ├── Home.js            # Home page (different for admin/user)
+      ├── Login.js           # User login
+      ├── Register.js        # User registration
+      ├── Products.js        # Products listing page
+      ├── Cart.js            # Shopping cart
+      └── ...
+```
 
-### `npm run build`
+## Features
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### User Features
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- User registration and authentication
+- Browse active products
+- Add products to cart
+- Manage shopping cart
+- Place orders
+- View order history
+- Update profile information
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Admin Features
 
-### `npm run eject`
+- Admin dashboard
+- Product management (add, update, activate/deactivate)
+- View and manage all orders
+- Monitor sales and inventory
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Authentication System
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The authentication system uses JSON Web Tokens (JWT) stored in local storage. The `UserContext` provides user information throughout the application.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Authentication Flow
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. User logs in via the `/login` endpoint
+2. Backend validates credentials and returns a JWT token
+3. Frontend stores the token in local storage
+4. The UserContext is updated with user details
+5. Protected routes check for authentication status
 
-## Learn More
+## User Roles
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The application has two main roles:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1. **Regular Users**
 
-### Code Splitting
+   - Can browse products
+   - Can manage their own cart
+   - Can place and view their orders
+   - Can update their profile
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+2. **Administrators**
+   - Have access to admin dashboard
+   - Can manage all products (add, edit, activate/deactivate)
+   - Can view and manage all orders
+   - Have additional management features
 
-### Analyzing the Bundle Size
+## Components
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Core Components
 
-### Making a Progressive Web App
+#### AppNavbar
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+The navigation bar that adapts based on user role (admin/regular user) with different styling and menu options.
 
-### Advanced Configuration
+#### ProductCard
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Displays individual product information with add-to-cart functionality for regular users.
 
-### Deployment
+#### AdminProductCard
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+An enhanced product card with admin functions like editing and toggling product visibility.
 
-### `npm run build` fails to minify
+#### CartItemCard
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Displays items in the user's shopping cart with quantity control.
+
+#### FeaturedProducts
+
+Showcases highlighted products on the homepage.
+
+#### Footer
+
+The site footer with links and copyright information.
+
+### Admin Components
+
+#### AdminLanding
+
+The admin dashboard with quick access to management features.
+
+#### AdminProductsView
+
+Interface for administrators to manage all products.
+
+#### OrdersAdminView
+
+Interface for administrators to view and manage all customer orders.
+
+#### UpdateProductModal
+
+Modal for editing product information.
+
+### User Components
+
+#### HomeLanding
+
+The homepage display for regular users.
+
+#### ProductsView
+
+Product browsing interface for regular users.
+
+#### UserOrders
+
+Interface for users to view their order history.
+
+## Pages
+
+### Authentication Pages
+
+#### Login
+
+Handles user authentication with email and password.
+
+#### Register
+
+Handles new user registration with form validation.
+
+#### Logout
+
+Handles user logout by clearing authentication tokens.
+
+### User Pages
+
+#### Home
+
+Landing page that shows different content based on user role.
+
+#### Products
+
+Displays products with filtering options.
+
+#### Cart
+
+Displays the user's shopping cart with checkout functionality.
+
+#### Orders
+
+Shows the user's order history.
+
+#### Profile
+
+Allows users to view and update their profile information.
+
+### Admin Pages
+
+#### CreateProduct
+
+Interface for adding new products to the catalog.
+
+#### ManageOrder
+
+Detailed view for managing a specific order.
+
+## API Integration
+
+The application integrates with a backend API using environment variables to manage the API endpoint. All API calls use the `fetch` API with appropriate headers for authentication when needed.
+
+### Key API Endpoints
+
+- **User Authentication**: `/users/login`, `/users/register`
+- **User Management**: `/users/details`
+- **Products**: `/products/all`, `/products/active`
+- **Cart Management**: `/cart/get-cart`, `/cart/add-to-cart`
+- **Orders**: `/orders/checkout`, `/orders/all-orders`
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (recommended latest LTS version)
+- npm or yarn
+
+### Installation
+
+1. Clone the repository
+2. Install dependencies:
+   ```
+   npm install
+   ```
+3. Create a `.env` file with the following variables:
+   ```
+   REACT_APP_API_BASE_URL=your_api_endpoint
+   ```
+4. Start the development server:
+   ```
+   npm start
+   ```
+
+### Environment Variables
+
+- `REACT_APP_API_BASE_URL`: Base URL for the backend API
+
+## Deployment
+
+The application can be built for production using:
+
+```
+npm run build
+```
+
+This creates an optimized build in the `build` folder that can be deployed to any static hosting service.
+
+### Recommended Hosting Options
+
+- Netlify
+- Vercel
+- AWS Amplify
+- GitHub Pages
